@@ -1,5 +1,13 @@
 # See https://docs.github.com/get-started/getting-started-with-git/ignoring-files for more about ignoring files.
 
+# Secrets
+**/PrivateKey.json
+
+*.env
+.env
+backend/PrivateKey.json
+
+
 # Compiled output
 /dist
 /tmp
@@ -40,3 +48,11 @@ testem.log
 # System files
 .DS_Store
 Thumbs.db
+node_modules/
+dist/
+.firebase/
+.vscode/
+*.log
+*.zip
+.env
+serviceAccountKey.json

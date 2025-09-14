@@ -1,32 +1,84 @@
-<div>
-  <label for="session-select">Select a Testing Session:</label>
-  <select
-    id="session-select"
-    [(ngModel)]="selectedSession"
-    (change)="onSelectSession(selectedSession)"
-  >
-    <option *ngFor="let session of sessions" [value]="session.key">
-      {{ session.key }}
-    </option>
-    <option value="realtime">Realtime</option>
-  </select>
-</div>
-
-<div *ngIf="daqData.length > 0" #chartContainer>
-  <!-- Charts for individual sensors -->
-  <div *ngFor="let key of ['Battery Current', 'Motor Current', 'Battery Voltage', 'Motor Voltage']; let i = index">
-    <div [id]="'chart-' + i" style="width: 100%; height: 300px;"></div>
+<div class="layout-container">
+  <!-- Banner Header -->
+  <div class="banner-header">
+    <img src="/assets/images/geec_logo.png" alt="Left Logo" class="banner-image left-logo" />
+    <h1 class="banner-title">Geec App</h1>
+    <img src="/assets/images/logo-uog.png" alt="Right Logo" class="banner-image right-logo" />
   </div>
 
-  <!-- Overall Power Chart -->
-  <div id="chart-power" style="width: 100%; height: 300px;"></div>
+  <!-- Session Selection -->
+  <div class="session-box">
+    <label class="session-name" for="session-select">Testing Session:</label>
+    <select
+      class="session-dropdown"
+      id="session-select"
+      [(ngModel)]="selectedSession"
+      (change)="onSelectSession(selectedSession)"
+    >
+      <option *ngFor="let session of sessions" [value]="session.key">
+        {{ session.key }}
+      </option>
+    </select>
+  </div>
 
-  <!-- Motor Power Chart -->
-  <div id="chart-motor-power" style="width: 100%; height: 300px;"></div>
-</div>
+  <div *ngIf="mapLoadFailed" style="text-align: center; padding: 10px;">
+    <p style="color: red;">Failed to load map. Please check your connection.</p>
+    <button (click)="retryLoadMap()">Retry</button>
+  </div>
 
-<div id="map" style="width: 90%; height: 700px; margin-top: 20px;"></div>
+  <!-- First Row: Charts + Map -->
+  <div class="main-section">
+    <div class="chart-column">
+      <div class="chart-item">
+        <div id="chart-gpsSpeed" class="chart-inner" style="height: 300px; width: 100%;"></div>
+      </div>
+      <div class="chart-item">
+        <div id="chart-wheelSpeed" class="chart-inner" style="height: 300px; width: 100%;"></div>
+      </div>
+    </div>
 
-<div *ngIf="selectedSession === 'realtime' && daqData.length === 0">
-  <p>No real-time data available. Please wait for incoming data...</p>
+    <div class="map-container">
+      <div id="heatmap-controls">
+        <h3 class="heatmap-title">Heatmap Layers</h3>
+        <button (click)="toggleHeatmap('GPS Speed')">GPS Speed</button>
+        <button (click)="toggleHeatmap('Wheel Speed')">Wheel Speed</button>
+        <button (click)="toggleHeatmap('Battery Voltage')">Battery Voltage</button>
+        <button (click)="toggleHeatmap('Motor Voltage')">Motor Voltage</button>
+        <button (click)="toggleHeatmap('Battery Current')">Battery Current</button>
+        <button (click)="toggleHeatmap('Motor Current')">Motor Current</button>
+      </div>
+      <div class="map-box" style="height: 400px;">
+        <div id="map" #mapContainer style="height: 100%; width: 100%;"></div>
+      </div>
+    </div>
+
+    <div class="chart-row">
+      <div class="chart-item">
+        <div id="chart-motCur" class="chart-inner" style="height: 300px; width: 100%;"></div>
+      </div>
+      <div class="chart-item">
+        <div id="chart-motVol" class="chart-inner" style="height: 300px; width: 100%;"></div>
+      </div>
+    </div>
+
+    <div class="chart-row">
+      <div class="chart-item">
+        <div id="chart-batCur" class="chart-inner" style="height: 300px; width: 100%;"></div>
+      </div>
+      <div class="chart-item">
+        <div id="chart-batVol" class="chart-inner" style="height: 300px; width: 100%;"></div>
+      </div>
+    </div>
+
+    <div class="chart-row">
+      <div class="chart-item">
+        <div id="chart-overallPower" class="chart-inner" style="height: 300px; width: 100%;"></div>
+      </div>
+      <div class="chart-item">
+        <div id="chart-motorPower" class="chart-inner" style="height: 300px; width: 100%;"></div>
+      </div>
+    </div>
+    
+  </div>
+
 </div>
